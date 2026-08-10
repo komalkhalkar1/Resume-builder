@@ -1,0 +1,498 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    font-size: large;
+}
+
+.main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 50vh;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    padding: 100px;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.main::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0, 191, 255, 0.1) 0%, transparent 70%);
+    animation: float 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, 30px); }
+}
+
+.main p{
+    font-size: 20px;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+    width: 80%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.main p:hover {
+    color: #00bfff;
+    transform: translateY(-5px);
+}
+
+.main h1{
+    color: #00bfff;
+    text-align: center;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    font-size: 3em;
+    font-weight: 700;
+    text-shadow: 0 0 20px rgba(0, 191, 255, 0.5);
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% { text-shadow: 0 0 20px rgba(0, 191, 255, 0.5); }
+    50% { text-shadow: 0 0 30px rgba(0, 191, 255, 0.8), 0 0 40px rgba(0, 191, 255, 0.4); }
+}
+.signin{
+
+display: flex;
+justify-content: center;
+gap: 20px;
+text-align: center;
+margin-bottom: 60px;
+color: #00bfff;
+font-size: 2rem;
+margin-top: 0px;
+}
+.signin p{
+    color: #fff;
+    padding-top: 10px;
+}
+.signin button{
+    color: #00bfff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 20px;
+    margin-bottom: 10px;
+    background-color: #1a1a1a;
+}
+
+
+
+
+@media (max-width: 768px) {
+    .main {
+        padding: 50px 20px;
+        height: auto;
+    }
+
+    .main p {
+        width: 95%;
+        font-size: 16px;
+    }
+
+    .signin {
+        flex-direction: column;
+        gap: 10px;
+        font-size: 1.5rem;
+    }
+
+    .form {
+        max-width: 90%;
+        padding: 20px;
+    }
+
+    .flex {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 24px;
+        padding-left: 25px;
+    }
+
+    .form label .input {
+        padding: 15px 05px 05px 10px;
+    }
+
+    .submit {
+        padding: 8px;
+        font-size: 14px;
+    }
+}
+
+
+
+/* From Uiverse.io by ammarsaa */ 
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 20px;
+    position: relative;
+    background-color: #1a1a1a;
+    color: #fff;
+    border: 1px solid #333;
+    margin-bottom: 120px;
+  }
+  
+  .title {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-left: 30px;
+    color: #00bfff;
+  }
+  
+  .title::before {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .title::after {
+    width: 18px;
+    height: 18px;
+    animation: pulse 1s linear infinite;
+  }
+  
+  .title::before,
+  .title::after {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    left: 0px;
+    background-color: #00bfff;
+  }
+  
+  .message, 
+  .signin {
+    font-size: 14.5px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  
+  .signin {
+    text-align: center;
+  }
+  
+  .signin a:hover {
+    text-decoration: underline royalblue;
+  }
+  
+  .signin a {
+    color: #00bfff;
+  }
+  
+  .flex {
+    display: flex;
+    width: 100%;
+    gap: 25px;
+    justify-content: space-between;
+
+  }
+  
+  .form label {
+    position: relative;
+  }
+  
+  .form label .input {
+    background-color: #333;
+    color: #fff;
+    width: 100%;
+    padding: 20px 05px 05px 10px;
+    outline: 0;
+    border: 1px solid rgba(105, 105, 105, 0.397);
+    border-radius: 10px;
+  }
+  
+  .form label .input + span {
+    color: rgba(255, 255, 255, 0.5);
+    position: absolute;
+    left: 10px;
+    top: 0px;
+    font-size: 0.9em;
+    cursor: text;
+    transition: 0.3s ease;
+  }
+  
+  .form label .input:placeholder-shown + span {
+    top: 12.5px;
+    font-size: 0.9em;
+  }
+  
+  .form label .input:focus + span,
+  .form label .input:valid + span {
+    color: #00bfff;
+    top: 0px;
+    font-size: 0.7em;
+    font-weight: 600;
+  }
+  
+  .input {
+    font-size: medium;
+  }
+  
+  .submit {
+    border: none;
+    outline: none;
+    padding: 10px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 16px;
+    transform: .3s ease;
+    background-color: #00bfff;
+  }
+  
+  .submit:hover {
+    background-color: #00bfff96;
+  }
+  
+  @keyframes pulse {
+    from {
+      transform: scale(0.9);
+      opacity: 1;
+    }
+  
+    to {
+      transform: scale(1.8);
+  
+    }
+  }
+  .authenticate{
+    display: none;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #1a1a1a;
+    
+  }
+  .resume {
+    width: 100%;
+   
+    margin: 50px auto;
+    padding: 30px;
+    
+  
+ 
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+  }
+
+.resume p{
+  border-radius: 10px ;
+}
+.resume input{
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 2px ;
+  margin: 2px;
+  font-size: 20px;
+}
+
+
+  .about ,.education, .achivements, .experience, .skills, .projects{
+  
+    color: black;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 5px rgba(156, 159, 154, 0.4);
+    border: 0px solid #ccc;
+    border-radius: 20px;
+    font-size: 30px;
+    line-height: 2.0;
+    gap: 20px;
+display: flex;
+flex-wrap: wrap;
+  }
+
+/* Additional styling */
+
+
+
+.resume h1 {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 2.5em;
+  color: #2487ea;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 10px;
+}
+.resume #pfp{
+
+  border: none;
+
+}
+
+.about, .achivements, .experience, .skills, .projects,.education {
+  transition: transform 0.3s ease;
+}
+
+.about:hover, .achivements:hover, .experience:hover, .skills:hover, .projects:hover , .education:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  .resume {
+    grid-template-columns: 1fr;
+    width: 95%;
+    padding: 15px;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .resume {
+    padding: 10px;
+  }
+  .resume h1 {
+    font-size: 2em;
+  }
+  .about, .achivements, .experience, .skills, .projects,.education {
+    font-size: 16px;
+  }
+}
+.cv {
+  display: flex;
+  width: 100%;
+  height: auto;
+  padding: 20px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  margin: 20px auto;
+  gap: 20px;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  
+
+  gap: 20px;
+  width: 35%;
+  padding: 30px;
+  background-color:#336D82;
+  color: #fff;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+  
+}
+
+.left img {
+  object-fit: contain;
+  width: 35%;
+  height: auto;
+  border-radius: 10px ;
+  margin: 0 auto;
+  border: 4px solid #fff;
+  transition: transform 0.3s ease;
+}
+
+.left img:hover {
+  transform: scale(1.05);
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  background-color: white;
+  color: black;
+  width: 60%;
+ 
+  gap: 15px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+}
+.right h1 {
+  font-size: 1.5em;
+  color: #2487ea;
+  margin-bottom: 10px;
+}
+.right h2 {
+
+
+  margin-bottom: 10px;
+}
+.right p{
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.print{
+  margin-top: 30px;
+  bottom: 0;
+  right: 20px;
+  padding: 2px;
+  color: black;
+}
+
+.cv{
+  background-color: #fff;
+  color: #000;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin: 20px auto;
+  display: flex;
+  width: 100%;
+  height: 40rem;
+
+}
+
+@media (max-width: 768px) {
+  .cv {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .left, .right {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .left img {
+    width: 50%;
+  }
+}
+
+.create{
+  background-color: #2487ea;
+  color: #fff;
+  padding: 10px 20px;
+}
+
